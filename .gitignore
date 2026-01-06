@@ -1,0 +1,10 @@
+# data
+data/raw/
+vectorstore/
+
+# python
+__pycache__/
+*.pyc
+
+# OS
+.DS_Store

@@ -19,10 +19,10 @@ def load_pdfs(pdf_dir: str) -> List[Dict[str, object]]:
 
     return pages
 
-def chunk_pages(pages: List[Dict[str, object]]) -> List[Dict[str, object]]:
+def chunk_pages(pages: List[Dict[str, object]], chunk_size: int, chunk_overlap: int) -> List[Dict[str, object]]:
     splitter = RecursiveCharacterTextSplitter(
-        chunk_size=600,
-        chunk_overlap=100,
+        chunk_size=chunk_size,
+        chunk_overlap=chunk_overlap,
     )
 
     chunks: List[Dict[str, object]] = []

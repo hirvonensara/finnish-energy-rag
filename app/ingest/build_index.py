@@ -35,15 +35,22 @@ def build_index() -> None:
     )
 
     dim: int = embeddings.shape[1]
+    logger.info(f"Embedding dimension: {dim}")
+
+    logger.info("Creating FAISS index...")
     index = faiss.IndexFlatIP(dim)
     index.add(embeddings.astype("float32"))
+    logger.info(f"FAISS index contains {index.ntotal} vectors")
 
+    # Save index and chunks
+    logger.info("Saving FAISS index to vectorstore/index.faiss")
     faiss.write_index(index, "vectorstore/index.faiss")
 
+    logger.info("Saving chunks metadata to vectorstore/chunks.pkl")
     with open("vectorstore/chunks.pkl", "wb") as f:
         pickle.dump(chunks, f)
 
-    print(f"Indexed {len(chunks)} chunks")
+    logger.info("Index build complete!")
 
 
 if __name__ == "__main__":

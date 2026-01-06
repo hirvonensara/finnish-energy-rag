@@ -1,7 +1,7 @@
 from pathlib import Path
 import pdfplumber
 from typing import List, Dict
-from langchain.text_splitter import RecursiveCharacterTextSplitter
+from langchain_text_splitters import RecursiveCharacterTextSplitter
 
 def load_pdfs(pdf_dir: str) -> List[Dict[str, object]]:
     pages: List[Dict[str, object]] = []
